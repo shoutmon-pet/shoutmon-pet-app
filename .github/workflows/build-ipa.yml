@@ -1,5 +1,8 @@
 name: Build unsigned IPA
 
+permissions:
+  contents: write
+  
 on:
   workflow_dispatch:
   push:
@@ -54,3 +57,16 @@ jobs:
           name: shoutmon-pet-unsigned-ipa
           path: ShoutmonPet-unsigned.ipa
           if-no-files-found: error
+
+      - name: Publish IPA to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: Shoutmon Pet v1.0
+          files: ShoutmonPet-unsigned.ipa
+
+
+
+
+
+
